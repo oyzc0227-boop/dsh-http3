@@ -15,6 +15,50 @@ Adds HTTP/3 (QUIC) to the DeepSeek Harness in both directions, built on
   `baseURL` changes are needed; only listed origins change transport, and a
   failed QUIC handshake falls back to HTTP/1.1.
 
+## Install on another device
+
+Requirements: a working DSH installation (the plugin targets the 0.3.x plugin
+API) and **Node.js 24 or newer**, which is what `@currentspace/http3` requires
+on every platform. No build tool is needed.
+
+Install it through the plugin manager as a Git package (`git` and `https://`
+specs are accepted):
+
+```text
+https://github.com/oyzc0227-boop/dsh-http3
+```
+
+or `github:oyzc0227-boop/dsh-http3`. The package installs as
+`@local/dsh-http3` together with its dependencies (`@currentspace/http3`,
+`@deepseek-ai/schemastery`, `selfsigned`). If the plugin UI only accepts
+directories, clone the repository and install its dependencies first:
+
+```bash
+gh repo clone oyzc0227-boop/dsh-http3
+cd dsh-http3 && npm install
+```
+
+then add the absolute path of that directory. A local directory is linked, not
+copied, so its dependencies must already live in its own `node_modules`.
+
+After installation, confirm that both rows (`http3` and `http3-egress`) are
+active. The inbound listener runs immediately with the defaults described
+below. The outbound router ships with `hosts: []`, so it does nothing until the
+new device's profile patch names its own HTTP/3-capable provider origins:
+
+```yaml
+- id: http3-egress
+  name: '@local/dsh-http3/egress'
+  config:
+    hosts: ['https://api.example.com']
+    mode: strict
+    statusPort: 3083
+```
+
+Restart DSH after editing the profile patch. The generated certificate covers
+that device's bind address; authenticate its first page load with the launch
+token and the swapped port as shown in [Usage](#usage).
+
 ## Usage
 
 The listener defaults to the web server host and to web server port + 1, so a
@@ -146,9 +190,10 @@ Example row override:
 
 ## Local bundle note
 
-This bundle is installed as a link to its source directory, so its npm
-dependencies live in `<bundle>/node_modules` rather than in the profile. Run
-`npm install` in the bundle directory after changing `dependencies`.
+A local-directory install links this bundle to its source directory, so its
+npm dependencies live in `<bundle>/node_modules` rather than in the profile;
+run `npm install` in the bundle directory after changing `dependencies`. A Git
+install lets the package manager resolve those dependencies itself.
 
 ## Requirements and limitations
 
