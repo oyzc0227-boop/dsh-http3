@@ -1,0 +1,35 @@
+{
+  "name": "@local/dsh-http3",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HTTP/3 (QUIC) listener for the DeepSeek Harness web GUI",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./egress": "./egress.js",
+    "./locale/*.json": "./locale/*.json",
+    "./egress/locale/*.json": "./locale-egress/*.json",
+    "./icon": "./icon.svg",
+    "./egress/icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "egress.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "locale-egress/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "dependencies": {
+    "@currentspace/http3": "^1.0.1",
+    "@deepseek-ai/schemastery": "~3.19.0",
+    "selfsigned": "^4.0.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

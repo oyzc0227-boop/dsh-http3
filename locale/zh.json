@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "HTTP/3 传输",
+    "description": "用 HTTP/3（QUIC）在额外的一个 HTTPS 端点上提供 Web 界面，并把路由、Cookie 和 WebSocket 升级反向代理到当前 Web 服务器；也可以把配置好的模型提供商源站改走 HTTP/3。把 dsh web 打印的启动 URL 换成 H3 端口打开一次，token 会为该源建立会话；浏览器使用 QUIC 前还需信任自动生成的证书。"
+  }
+}

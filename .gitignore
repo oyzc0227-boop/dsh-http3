@@ -1,0 +1,10 @@
+node_modules/
+.certs/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+.DS_Store

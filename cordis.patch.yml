@@ -1,0 +1,20 @@
+# Adds an inbound HTTP/3 face for the web GUI and an outbound HTTP/3 router
+# for model-provider origins. The egress row wraps globalThis.fetch, which is
+# what the pi-ai/openai SDK resolves per provider request, so no provider
+# configuration changes are needed; only the listed origins leave over QUIC.
+- insert:
+    - id: http3
+      name: '@local/dsh-http3'
+    - id: http3-egress
+      name: '@local/dsh-http3/egress'
+      config:
+        # Set the origins that answer HTTP/3, for example:
+        #   hosts: ['https://api.example.com']
+        # Keep them in your profile's cordis.patch.yml rather than here.
+        hosts: []
+        mode: strict
+        connectTimeoutMs: 15000
+        connectAttempts: 2
+        maxIdleTimeoutMs: 900000
+        retryAfterMs: 120000
+        statusPort: 3083

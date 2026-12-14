@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "HTTP/3 transport",
+    "description": "Serves the web GUI over HTTP/3 (QUIC) on one extra HTTPS endpoint that proxies routes, cookies and WebSocket upgrades to the current web server, and optionally routes configured model-provider origins over HTTP/3. Open the launch URL printed by dsh web on the H3 port once so its token authenticates that origin, and trust the generated certificate before a browser uses QUIC."
+  }
+}

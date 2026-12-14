@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "HTTP/3 provider transport",
+    "description": "Routes configured model-provider origins over HTTP/3 by wrapping the global fetch the pi-ai/openai client resolves per request. Only listed origins change transport; a failed QUIC handshake falls back to HTTP/1.1, and the loopback status port exposes counters plus a probe. DSH's own web fetch (undici) is unaffected."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "HTTP/3 模型出站",
+    "description": "通过包装 pi-ai/openai 客户端每次请求时解析的全局 fetch，把配置好的模型提供商源站改走 HTTP/3。只有列出的源站会换传输；QUIC 握手失败会回落到 HTTP/1.1。回环状态端口提供计数和一个探测接口。DSH 自己的网页抓取（undici）不受影响。"
+  }
+}
